@@ -9,8 +9,89 @@
 - user
 - stream service
 - media service
--
 
 ### декларативний опис Activity diagram (plantUML):
+
+@startuml
+title stream setup
+
+|user|
+start
+:ініціація початку\nстріма;
+
+|stream service|
+:надання форми\nпочаткових\nналаштувань;
+
+repeat
+|user|
+:задання початкового\nналаштування;
+
+|stream service|
+:перевірка заданих\nпараметрів;
+repeat while (данні\nвідповідають\nможливому\nдіапазону?) is (Ні)
+-> Так;
+
+|stream service|
+:перевести стрі у стан\nпідготовки;
+
+fork
+|stream service|
+:створити активну сесію;
+fork again
+|media service|
+:ініціалізувати джерело\nмедіа потоку та\nперевірити його;
+end fork
+
+|stream service|
+if (потік готовий до\nефіру?) then (Так)
+:перевести стрім в стан\n"в ефірі";
+else (Ні)
+stop
+endif
+
+repeat
+|user|
+:керування стрімом;
+
+|stream service|
+if (були\nзмінені\nналаштування\nстріма?) then (Так)
+:валідувати введені\nпараметри;
+if (були\nзмінені\nджерела медіа\nпотоку?) then (Так)
+|media service|
+:застосувати нові\nпараметри потоку;
+|stream service|
+else (Ні)
+endif
+:оновити данні стріма\nзгідно змінених\nпараметрів;
+else (Ні)
+endif
+repeat while (чи\nбуло\nнатиснуто "завершити\nтрансляцію"?) is (Ні)
+-> Так;
+
+|stream service|
+:перевести в стан\nзавершення;
+
+|media service|
+:зупинити прийом\nпотоку з джерела медіа;
+
+|stream service|
+if (вказано\nпотребу зберегти запис\nстріма?) then (Так)
+|media service|
+:сформувати VOD-\nзапис;
+|stream service|
+:зберегти запис в\nпрофілі користувача;
+else (Ні)
+endif
+
+:закрити сесію та\nперевести трансляцію\nв стан "завершено";
+
+|user|
+:отримати\nпідтвердження\nзавершення трансляції;
+stop
+@enduml
+
+### Activity diagram (plantUML):
+
+![alt text](Activity-diagram.png)
 
 # BPMN diagram:
