@@ -1,45 +1,50 @@
 ### Підхід:
 
 Components diagram побудована за приницпом вертикольних модулів. напрям абстракції в середині packeges `Controller -> service -> Repository` зверху донизу.
+Така форма діаграми компонентів була обрана через кращу читабельність
 
 ## Перелік елементів діаграми з їх розташуванням в файлах і system boundery
 
 ### актори:
 
 - user
+- streamer
+- viwer
 
 ### зовнішні модулі:
 
-- auth provider
-- payment processor
-- media storage
+- auth provider - зовнішній модуль що відповідає за надання регестраційних данних для sign with google
+- payment processor - зовнішній модуль що відповідаєє за надання банковіськийх послуг (банківська система)
+- media storage - зовнішній модуль що усоблює систему надання потоку медіа файлів ззовні платформи
 
 ### внутрішні модулі (in platform system):
 
 - web UI - інтерфейс користувача
-- api gateaway
-- backend (boundery):
+- api gateaway - роутер api
+- backend (component):
   - identety (package):
-    - auth & Profile controller
-    - auth service
-    - user repository
+    - auth & Profile controller - валідація вхіднийх данних і відіслання далі до auth service для обробки запиту
+    - auth service - логіка автентифікації залучаючи можливість авторизуватись за допомогою sign with google залучаюси identety provider
+    - user repository - логіка збергіання данних в базі данних використовучи ORM
   - stream and chat (package):
-    - stream and chat controller
-    - stream and chat service
-    - stream repository
+    - stream and chat controller - валідація вхіднийх данних і відіслання далі до stream and chat service для обробки запиту
+    - stream and chat service - логіка обробки отриманих данних від media servise , відсилання стріма в UI готового стріму, ініціації початку логіки оплати підписки в системі
+    - stream repository - логіка збергіання данних в базі данних використовучи ORM
   - billing (package):
-    - billing controller
-    - webhook controller
-    - billing service
-    - billing repository
+    - billing controller - валідація вхіднийх данних і відіслання далі до billing service для обробки запиту
+    - billing controller - котроллер взаємодії з зовнішнім модулем payment processor що передбачає отримання та відсилання відповідних данних транзакцій користувача
+    - billing service - логіка опрацювання білінгового запиту
+    - billing repository - логіка збергіання данних в базі данних використовучи ORM
   - media (package):
-    - media controller
-    - media service
-    - media repository
-- db (boundery):
-  - user (частина db)
-  - stream (частина db)
-  - billing (частина db)
-  - media (частина db)
+    - media controller - валідація вхіднийх данних і відіслання далі до media service для обробки запиту
+    - media service - опрацювання media стріму з подальшим перенаправленням до stream and chat service
+    - media repository - логіка збергіання данних в базі данних використовучи ORM
+- db (component):
+  - user (частина db) - схема бд що відповідає за збереження персональних данних користувача включаючи параметри налаштувань
+  - stream (частина db) - схема бд що відповідає за збереження параметрів стріма, історії чату
+  - billing (частина db) - схема бд що відповідає за збереження параметрів транзакцій
+  - media (частина db) - схема бд що відповідає за збереження медіа файлів на платформі
 
-![alt text](<діаграма компонентів_.png>)
+## рендер діаграми компонентів в draw.io
+
+![alt text](image.png)
