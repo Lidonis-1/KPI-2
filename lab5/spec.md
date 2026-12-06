@@ -8,8 +8,6 @@ Components diagram побудована за приницпом вертикол
 ### актори:
 
 - user
-- streamer
-- viwer
 
 ### зовнішні модулі:
 
@@ -47,4 +45,4 @@ Components diagram побудована за приницпом вертикол
 
 ## рендер діаграми компонентів в draw.io
 
-![alt text](image.png)
+![alt text](діаграма_компонентів_3,0.png)
