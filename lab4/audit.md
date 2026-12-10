@@ -25,4 +25,4 @@
 - були наявні дії які мали розрив та переведені з activity до event signal і trigger хоча не мали бути ними
   https://github.com/Lidonis-1/KPI-2/commit/44c1e08c577ce9411bb14db2bcdcc7b7397d2a68
 - ненаявності відправки повідомлення одному з учасників діаграми
-  https://github.com/Lidonis-1/KPI-2/commit/4266359fa6a97b1ad71ca3720b3305a4eb8177d4
+  https://github.com/Lidonis-1/KPI-2/commit/51f46ec1ef2eecd4f43db4590db90285fd1c6bb4
